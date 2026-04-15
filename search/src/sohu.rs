@@ -90,8 +90,8 @@ impl crate::Search for SoHu {
         let res = self.reqwest.get(url).send().await?;
         let text = res.text().await?;
 
-        let item: neu::Not<[char; 2], char> = re::array(['(', ')']).not();
-        let parser = item.repeat_full().then(item.repeat_full().quote("(", ")"));
+        let item: neu::Not<[char; 2], char> = regex::array(['(', ')']).not();
+        let parser = item.many0().then(item.many0().enclose("(", ")"));
         let json = CharsCtx::new(&text).ctor(&parser).map(|(_, a)| a)?;
         let json = serde_json::Value::from_str(json)?;
         let array = json

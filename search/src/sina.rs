@@ -86,17 +86,15 @@ impl crate::Search for Sina {
         let res = self.reqwest.get(url).send().await?;
         let text = res.text().await?;
 
-        let name = '='.not().repeat_full();
-        let fields = re::array([';', ',', '"']).not().repeat_full().sep(",");
+        let name = '='.not().many0();
+        let fields = regex::array([';', ',', '"']).not().many0().sep(",");
         let parser = "var"
             .sep_once(
-                whitespace().repeat_full(),
-                name.sep_once("=", fields.sep(";").quote("\"", "\"")),
+                whitespace().many0(),
+                name.sep_once("=", fields.sep(";").enclose("\"", "\"")),
             )
-            .map(|(_, (_, fields))| Ok(fields));
-        let suggests = CharsCtx::new(&text)
-            .ignore(whitespace().repeat_full())
-            .ctor(&parser)?;
+            .map(|(_, (_, fields))| fields);
+        let suggests = CharsCtx::new(&text).skip_whitespace().ctor(&parser)?;
 
         Ok(suggests
             .into_iter()

@@ -5,14 +5,12 @@
 
 use std::{fmt::Debug, time::Duration};
 
-use iced::widget::text;
+use iced::widget::{rule, text};
 use iced::{
     alignment::{Horizontal, Vertical},
     futures::{SinkExt, Stream, channel::mpsc::Sender},
     task::Handle,
-    widget::{
-        button, column, container, horizontal_rule, radio, row, slider, text_editor, text_input,
-    },
+    widget::{button, column, container, radio, row, slider, text_editor, text_input},
     window::{Settings, icon},
     *,
 };
@@ -284,7 +282,7 @@ impl Gui {
                     .width(Length::Fill),
                 choices,
                 operators,
-                horizontal_rule(2),
+                rule::horizontal(2),
                 infobar,
             ]
             .spacing(5)

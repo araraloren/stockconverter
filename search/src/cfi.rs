@@ -90,8 +90,8 @@ impl crate::Search for Cfi {
 
         let text = res.text().await?;
 
-        let stock_code = neu::digit(10).repeat_times::<6>().quote(">", "</td>");
-        let stock_name = neu::ascii().not().repeat_one_more().quote(";>", "</td>");
+        let stock_code = neu::digit(10).count::<6>().enclose(">", "</td>");
+        let stock_name = neu::ascii().not().many1().enclose(";>", "</td>");
         let mut ctx = CharsCtx::new(&text);
         let mut curr_code: Option<&str> = None;
         let mut curr_name: Option<&str> = None;
