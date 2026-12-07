@@ -27,7 +27,7 @@ const APP_PNG: &[u8] = include_bytes!("../app.png");
 
 pub fn main() -> iced::Result {
     iced::application(Gui::new, Gui::update, Gui::view)
-        .title("股票简称转代码")
+        .title(|_: &Gui| format!("股票简称转代码 v{}", env!("CARGO_PKG_VERSION")))
         .window(Settings {
             icon: icon::from_file_data(APP_PNG, None).ok(),
             ..Default::default()
@@ -116,9 +116,11 @@ impl Gui {
             }
             Message::ExportResult => {
                 let path = if self.path.is_empty() {
-                    "output.ebk"
+                    "output.ebk".to_string()
+                } else if !self.path.ends_with(".ebk") {
+                    format!("{}.ebk", self.path)
                 } else {
-                    self.path.as_ref()
+                    self.path.clone()
                 };
                 let path = path.to_string();
                 let mut content = String::default();
