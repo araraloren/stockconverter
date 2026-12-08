@@ -9,6 +9,7 @@ use search::Tool;
 use search::cfi;
 use search::cninfo;
 use search::hexun;
+use search::local;
 use search::sina;
 use search::sohu;
 use tokio::time::sleep;
@@ -108,6 +109,11 @@ impl Searcher {
             }
             Tool::SoHu => {
                 let tool = sohu::SoHu::init(builder).await?;
+
+                self.search(&tool).await?
+            }
+            Tool::Local => {
+                let tool = local::Local::init(builder).await?;
 
                 self.search(&tool).await?
             }

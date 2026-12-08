@@ -1,6 +1,7 @@
 pub mod cfi;
 pub mod cninfo;
 pub mod hexun;
+pub mod local;
 pub mod sina;
 pub mod sohu;
 
@@ -25,6 +26,7 @@ pub enum Tool {
     Cfi,
     HeXun,
     SoHu,
+    Local,
 }
 
 impl Exchange {

@@ -16,12 +16,12 @@ use iced::{
 };
 
 use reqwest::{Client, cookie::Jar};
-use search::cninfo;
 use search::hexun;
 use search::sina;
 use search::{QueryInput, Stock};
 use search::{Search, cfi};
 use search::{Tool, sohu};
+use search::{cninfo, local};
 
 const APP_PNG: &[u8] = include_bytes!("../app.png");
 
@@ -220,8 +220,10 @@ impl Gui {
 
         let sohu = radio("搜狐网", Tool::SoHu, self.tool_sel, Message::ToolSel);
 
+        let local = radio("代码", Tool::Local, self.tool_sel, Message::ToolSel);
+
         let choices = container(
-            row![cninfo, sina, hexun, sohu, cfi]
+            row![cninfo, sina, hexun, sohu, cfi, local]
                 .padding(10)
                 .spacing(5)
                 .height(Length::Fill)
@@ -364,6 +366,14 @@ pub fn start_task(
             }
             Tool::SoHu => {
                 let tool = sohu::SoHu::init(builder).await;
+
+                if let Some(tool) = try_unwrap(tool, &mut send).await {
+                    process(tool, keywords, &mut send, delay).await;
+                    success = true;
+                }
+            }
+            Tool::Local => {
+                let tool = local::Local::init(builder).await;
 
                 if let Some(tool) = try_unwrap(tool, &mut send).await {
                     process(tool, keywords, &mut send, delay).await;
